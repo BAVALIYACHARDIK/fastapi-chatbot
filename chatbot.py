@@ -31,7 +31,7 @@ class SimpleChatbot:
     A lightweight retrieval-based chatbot using TF-IDF and cosine similarity.
     Now with vector file caching for faster startup!
     """
-    def __init__(self, cache_dir="vector_cache"):
+    def __init__(self, cache_dir="vector_cache", auto_init=True):
         print("🔄 Initializing Simple Retrieval Chatbot...")
         
         # Create cache directory if it doesn't exist
@@ -56,7 +56,9 @@ class SimpleChatbot:
         )
         self.knowledge_base = []
         self.question_vectors = None
-        print("✅ Simple chatbot initialized!")
+
+        if auto_init:
+            print("✅ Simple chatbot initialized!")
 
     def save_vectors(self):
         """Save vectorizer, vectors, and knowledge base to files."""

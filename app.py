@@ -127,9 +127,15 @@ my_faq = [
     {'question': 'Best watering technique for tomatoes?', 'answer': 'Water at soil level, avoid leaves.'}
 ]
 
-# Create and build the chatbot
-bot = SimpleChatbot()
-bot.build_index(my_faq)
+# Initialize chatbot at startup
+bot = SimpleChatbot(auto_init=False)
+
+@app.on_event("startup")
+async def startup_event():
+    """Build index on startup."""
+    print("✅ Simple chatbot initialized!")
+    bot.build_index(my_faq)
+
 # --- END CHATBOT SETUP ---
 
 @app.post('/chat')
@@ -142,5 +148,10 @@ async def read_root(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
 if __name__ == '__main__':
-    # To make it accessible on your network, use host='0.0.0.0'
-    uvicorn.run(app, host='0.0.0.0', port=8002)
+    host = '0.0.0.0'
+    port = 8003
+    
+    print(f"\n🚀 Starting FastAPI server...")
+    print(f"🌐 Your chatbot will be available at: http://localhost:{port}")
+    
+    uvicorn.run(app, host=host, port=port)
