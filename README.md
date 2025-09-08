@@ -46,7 +46,7 @@ fastapi-chatbot
    ```
 
 2. **Access the web interface:**
-   Open your web browser and navigate to `http://localhost:8000`.
+   Open your web browser and navigate to `http://localhost:8002`.
 
 ## Features
 
