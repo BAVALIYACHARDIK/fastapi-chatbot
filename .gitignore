@@ -5,3 +5,10 @@ __pycache__/
 
 # Vector cache
 vector_cache/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
